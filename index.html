@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas</title>
+
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <script defer src="./assets/js/index.js"></script>
+   
+
+</head>
+
+<body>
+
+    <header class="text-header">
+        <div>
+            <h1>Mis Tareas</h1>
+            <h2>Organiza tus tareas</h2>
+        </div>
+
+
+    </header>
+
+    <main>
+        <form class="container-tarea" id="formulario">
+            <input type="text" id="input-nombre" placeholder=" Ingresa tu nueva tarea" required>
+            
+            <textarea id="input-descripcion" placeholder=" Descripción tarea" rows="3" required></textarea>
+            
+            <button class="btn-nueva" id="btn-subtmit" type="submit">Agregar Tarea</button>
+        </form>
+
+        <section class="lista-tareas" id="lista-tareas"></section>
+    </main>
+
+</body>
+
+</html>

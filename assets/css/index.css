@@ -1,0 +1,239 @@
+
+:root {
+/* COLORES */
+    --color-background: #f4f6f9;
+    --color-white: #ffffff;
+    --color-dark: #242424;
+    --color-black: #000000;
+    --color-text: #333333;
+    --color-success: #4CAF50;
+    --color-success-hover: #43a047;
+    --color-neutral: #c1c3c1;
+    --color-neutral-hover: #b0b0b0;
+    --color-warning-bg: #fff3cd;
+    --color-warning-text: #856404;
+    --color-border: rgb(240, 240, 240);
+    
+ /* SPACIADO */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 10px;
+    --spacing-lg: 15px;
+    --spacing-xl: 20px;
+    
+/* TAMAÑOS */
+    --input-height: 30px;
+    --input-width: 500px;
+    --button-width: 100px;
+    --button-widthxl: 500px;
+    
+/* BORDES */
+    --border-radius-sm: 5px;
+    --border-radius-md: 6px;
+    --border-radius-lg: 12px;
+    --border-radius-pill: 20px;
+    
+/* SOMBREADO */
+    --shadow-base: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 25px rgba(0, 0, 0, 0.12);
+    
+/* TRANSICIONES */
+    --transition-fast: 0.2s ease;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-background);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input,
+textarea,
+button{
+
+    font-family: inherit;
+
+}
+
+
+h1 {
+    font-weight: 600;
+    font-size: 40px;
+    margin-top: 1rem;
+}
+
+h2 {
+    font-weight: 500;
+    font-size: 20px;
+}
+
+
+
+.text-header {
+    text-align: center;
+}
+
+
+
+.container-tarea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container-tarea input,
+.container-tarea textarea {
+    width: var(--input-width);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-base);
+}
+
+.container-tarea input {
+    height: var(--input-height);
+    margin-top: var(--spacing-lg);
+}
+
+.container-tarea textarea {
+    margin-top: var(--spacing-md);
+}
+
+
+.btn-nueva {
+    width: var(--button-widthxl);
+    height: var(--input-height);
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-sm);
+    margin: var(--spacing-sm);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.btn-nueva:hover {
+    background-color: var(--color-black);
+}
+
+.btn-estado {
+    margin-top: var(--spacing-md);
+    padding: 6px 12px;
+    background-color: var(--color-success);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.btn-estado:hover {
+    background-color: var(--color-success-hover);
+}
+
+
+.botones-tarea {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+
+.btn-eliminar {
+    margin-top: var(--spacing-md);
+    padding: 6px 10px;
+    background-color: var(--color-neutral);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.btn-eliminar:hover {
+    background-color: var(--color-neutral-hover);
+}
+
+
+.lista-tareas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    width: 80%;
+    margin: var(--spacing-lg) auto;
+    flex-wrap: wrap;
+}
+
+.text-tarea {
+    background-color: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-base);
+    max-width: 100%;
+    flex: 1 1 400px;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.text-tarea:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.tarea-titulo {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.tarea-estado {
+    display: inline-block;
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning-text);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-pill);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tarea-estado--completada {
+    background-color: var(--color-success);
+    color: white;
+}
+
+
+.tarea-creador{
+
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.tarea-descrip {
+
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text);
+    margin: 15px auto;
+    text-align: justify;
+}
+
+@media (max-width: 769px) {
+    .lista-tareas {
+        flex-direction: column;
+        width: 90%;
+        padding: 12px;
+        align-items: stretch;
+    }
+
+    .text-tarea {
+        max-width: 100%;
+        flex: unset
+    }
+}
